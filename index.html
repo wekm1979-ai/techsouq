@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechSouq | تك سوق - كل شي بمكان واحد</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Tahoma}body{margin:0;background:#f3f4f6;color:#111}
+header{background:#111827;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:22px}header b span{color:#facc15}
+header input{width:40%;padding:10px;border-radius:10px;border:0}
+.cartBtn{background:#facc15;border:0;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer}
+.hero{background:linear-gradient(135deg,#111827,#7c3aed);color:#fff;padding:30px 16px;text-align:center}
+.hero h1{margin:0;font-size:30px}.hero p{opacity:.85}
+.cats{display:flex;gap:8px;overflow:auto;padding:12px 16px}
+.cats button{white-space:nowrap;border:0;padding:9px 14px;border-radius:20px;background:#fff;cursor:pointer;font-weight:700}
+.cats button.active{background:#111827;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px 20px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}header input{width:50%}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0001}
+.card img{width:100%;height:150px;object-fit:cover}
+.card .p{padding:12px}.price{color:#16a34a;font-weight:900;font-size:18px}.old{color:#999;text-decoration:line-through;font-size:13px}
+.card button{width:100%;background:#111827;color:#fff;border:0;padding:10px;border-radius:10px;margin-top:8px;cursor:pointer;font-weight:800}
+.badge{background:#fef08a;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:800}
+#cartBox{position:fixed;inset:0;background:#0008;display:none;z-index:20}
+#cartInner{background:#fff;max-width:480px;height:100%;margin-inline-start:auto;padding:16px;overflow:auto}
+.item{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
+.item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
+.qty button{padding:4px 10px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.pay{border:1px solid #ddd;border-radius:12px;padding:10px;margin:6px 0;cursor:pointer}
+.pay.sel{border-color:#7c3aed;background:#f5f3ff}
+.checkout{background:#16a34a;color:#fff;border:0;padding:14px;border-radius:12px;width:100%;font-weight:900;font-size:16px;cursor:pointer}
+footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><b>Tech<span>Souq</span> 🛒</b><input id="search" placeholder="دور على لابتوب، موبايل، سماعة..."><button class="cartBtn" onclick="openCart()">🛒 السلة (<span id="count">0</span>)</button></header>
+<div class="hero"><h1>كل شي بدك ياه بمكان واحد</h1><p>لابتوبات • كمبيوترات • موبايلات • الكترونيات • توصيل سريع • دفع عند الاستلام</p><p>🚚 شحن سريع | 💳 دفع الكتروني | 💵 دفع عند الاستلام | ↩️ استرجاع مجاني</p></div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+
+<div id="cartBox"><div id="cartInner">
+<h2>🛒 سلة التسوق <button onclick="closeCart()" style="float:left">✕</button></h2>
+<div id="items"></div>
+<h3>المجموع: <span id="total">0</span> درهم</h3>
+<hr><h3>📝 معلومات التوصيل</h3>
+<input id="name" placeholder="الاسم الكامل">
+<input id="phone" placeholder="رقم الموبايل / واتساب">
+<textarea id="address" placeholder="العنوان الكامل - المدينة - البناية - الشقة"></textarea>
+<h3>💳 طريقة الدفع</h3>
+<div class="pay sel" onclick="setPay('cod',this)">💵 الدفع عند الاستلام - بتدفع لما يوصلك الطلب</div>
+<div class="pay" onclick="setPay('card',this)">💳 دفع الكتروني - بطاقة / Apple Pay / Google Pay</div>
+<div class="pay" onclick="setPay('transfer',this)">🏦 تحويل بنكي</div>
+<div id="cardBox" style="display:none"><input placeholder="رقم البطاقة 1234 5678 9012 3456"><input placeholder="MM / YY"><input placeholder="CVV"></div>
+<button class="checkout" onclick="checkout()">✅ تأكيد الطلب</button>
+<button onclick="orderWhats()" style="width:100%;padding:12px;margin-top:8px;border-radius:12px;border:0;background:#25D366;color:#fff;font-weight:900">📱 اطلب عبر واتساب</button>
+<p id="msg" style="color:green;font-weight:800"></p>
+</div></div>
+
+<footer>TechSouq © 2026 - للتواصل واتساب: 971500000000<br>توصيل لكل الإمارات خلال 24-48 ساعة</footer>
+
+<script>
+const products=[
+{id:1,name:"لابتوب HP Pavilion 15 - i7 - 16GB - 512GB SSD",cat:"لابتوبات",price:2899,old:3499,img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",tag:"الأكثر مبيعاً"},
+{id:2,name:"لابتوب Lenovo IdeaPad Slim 3 - i5 - 8GB",cat:"لابتوبات",price:1999,old:2399,img:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600",tag:"خصم"},
+{id:3,name:"كمبيوتر مكتبي Gaming - RTX 4060 - i7",cat:"كمبيوترات",price:5499,old:6299,img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600",tag:"Gaming"},
+{id:4,name:"كمبيوتر All in One - 24 بوصة",cat:"كمبيوترات",price:2299,old:2699,img:"https://images.unsplash.com/photo-1547394765-185e1e68f34e?w=600",tag:""},
+{id:5,name:"آيفون 15 - 128GB",cat:"موبايلات",price:3199,old:3599,img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",tag:"جديد"},
+{id:6,name:"سامسونج Galaxy S24",cat:"موبايلات",price:2799,old:3099,img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600",tag:""},
+{id:7,name:"سماعات AirPods Pro 2",cat:"اكسسوارات",price:799,old:949,img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600",tag:"الأكثر مبيعاً"},
+{id:8,name:"ساعة ذكية Apple Watch",cat:"اكسسوارات",price:1299,old:1499,img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600",tag:""},
+{id:9,name:"شاشة 27 بوصة 165Hz Gaming",cat:"شاشات",price:999,old:1299,img:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600",tag:"خصم"},
+{id:10,name:"كيبورد + ماوس Gaming RGB",cat:"اكسسوارات",price:249,old:349,img:"https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=600",tag:""},
+{id:11,name:"طابعة HP LaserJet",cat:"كمبيوترات",price:649,old:799,img:"https://images.unsplash.com/photo-1612815154858-60aa4c59eaae?w=600",tag:""},
+{id:12,name:"هارد SSD 1TB Samsung",cat:"اكسسوارات",price:349,old:449,img:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600",tag:""},
+];
+let cart=JSON.parse(localStorage.getItem('cart')||'[]');
+let curCat='الكل',pay='cod';
+const cats=['الكل','لابتوبات','كمبيوترات','موبايلات','شاشات','اكسسوارات'];
+document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="filterCat('${c}',this)" class="${c=='الكل'?'active':''}">${c}</button>`).join('');
+function filterCat(c,el){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');render();}
+function render(){
+ let q=document.getElementById('search').value.toLowerCase();
+ let list=products.filter(p=>(curCat=='الكل'||p.cat==curCat)&&p.name.toLowerCase().includes(q));
+ document.getElementById('grid').innerHTML=list.map(p=>`
+ <div class="card"><img src="${p.img}"><div class="p">${p.tag?`<span class="badge">${p.tag}</span><br>`:''}<b>${p.name}</b><br><span style="color:#666">${p.cat}</span><br><span class="price">${p.price} درهم</span> <span class="old">${p.old} درهم</span><br>⭐ 4.8 • 🚚 توصيل سريع<button onclick="add(${p.id})">🛒 أضف للسلة</button></div></div>`).join('');
+}
+document.getElementById('search').oninput=render;
+function add(id){let f=cart.find(x=>x.id==id);if(f)f.q++;else cart.push({id,q:1});save();alert('تمت الإضافة للسلة ✅');}
+function save(){localStorage.setItem('cart',JSON.stringify(cart));updateCart();}
+function updateCart(){
+ document.getElementById('count').innerText=cart.reduce((a,b)=>a+b.q,0);
+ let total=0,html='';
+ cart.forEach(it=>{let p=products.find(x=>x.id==it.id);total+=p.price*it.q;html+=`<div class="item"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>${p.price} درهم<div class="qty"><button onclick="chg(${it.id},-1)">-</button> ${it.q} <button onclick="chg(${it.id},1)">+</button> <button onclick="del(${it.id})">🗑️</button></div></div></div>`});
+ document.getElementById('items').innerHTML=html||'السلة فاضية';
+ document.getElementById('total').innerText=total;
+}
+function chg(id,d){let f=cart.find(x=>x.id==id);f.q+=d;if(f.q<=0)cart=cart.filter(x=>x.id!=id);save();}
+function del(id){cart=cart.filter(x=>x.id!=id);save();}
+function openCart(){document.getElementById('cartBox').style.display='block';updateCart();}
+function closeCart(){document.getElementById('cartBox').style.display='none';}
+function setPay(v,el){pay=v;document.querySelectorAll('.pay').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');document.getElementById('cardBox').style.display=v=='card'?'block':'none';}
+function checkout(){
+ if(!cart.length)return alert('السلة فاضية');
+ if(!document.getElementById('name').value||!document.getElementById('phone').value)return alert('عبي الاسم ورقم الموبايل');
+ let total=document.getElementById('total').innerText;
+ document.getElementById('msg').innerText='✅ تم استلام طلبك! المجموع '+total+' درهم - رح نتواصل معك على '+document.getElementById('phone').value+' - طريقة الدفع: '+(pay=='cod'?'عند الاستلام':pay=='card'?'الكتروني':'تحويل');
+ cart=[];save();
+}
+function orderWhats(){
+ let txt='مرحبا TechSouq، بدي اطلب:\n'+cart.map(it=>{let p=products.find(x=>x.id==it.id);return p.name+' x'+it.q+' = '+(p.price*it.q)+' درهم'}).join('\n')+'\nالاسم: '+document.getElementById('name').value+'\nالعنوان: '+document.getElementById('address').value;
+ window.open('https://wa.me/971500000000?text='+encodeURIComponent(txt));
+}
+render();updateCart();
+</script>
+</body></html>
