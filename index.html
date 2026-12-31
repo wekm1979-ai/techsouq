@@ -35,17 +35,15 @@ header h1{margin:0;font-size:22px}header h1 span{color:#22c55e}
 <header>
 <h1>🛍️ Tech<span>Souq</span></h1>
 <div style="display:flex;gap:6px;flex-wrap:wrap">
-<button class="cartBtn" id="installBtn" style="display:none;background:#22c55e" onclick="installApp()">📲 تثبيت التطبيق</button>
+<button class="cartBtn" id="installBtn" style="display:inline-block;background:#22c55e" onclick="installApp()">📲 تثبيت التطبيق</button>
 <button class="cartBtn" style="background:#fff;color:#111" onclick="addProduct()">➕ منتج</button>
 <button class="cartBtn" style="background:#fff;color:#111" onclick="addCategory()">➕ قسم</button>
 <button class="cartBtn" onclick="openCart()">🛒 السلة (<span id="count">0</span>)</button>
 </div>
 </header>
-
 <div class="search"><input id="q" placeholder="🔍 دور على أي منتج..." oninput="render()"><select id="sort" onchange="render()"><option value="">ترتيب: الأحدث</option><option value="low">السعر: من الأرخص</option><option value="high">السعر: من الأغلى</option></select></div>
 <div class="cats" id="cats"></div>
 <div class="grid" id="grid"></div>
-
 <div class="overlay" id="overlay" onclick="closeCart()"></div>
 <div class="drawer" id="drawer">
 <h2>🛒 سلتك <button style="float:left" onclick="closeCart()">✖️</button></h2>
@@ -61,9 +59,7 @@ header h1{margin:0;font-size:22px}header h1 span{color:#22c55e}
 </div>
 <h3>المجموع: <span id="total">0</span> درهم</h3>
 <button class="checkout" onclick="checkout()">✅ اطلب عبر واتساب</button>
-<p style="font-size:12px;color:#666;text-align:center">رح يوصلك الطلب على واتساب المتجر مباشرة</p>
 </div>
-
 <script>
 let products=[
 {id:1,name:'لابتوب HP ProBook 14',cat:'لابتوبات',price:1899,old:2399,img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600',tag:'الأكثر مبيعاً'},
@@ -76,63 +72,23 @@ let products=[
 {id:8,name:'جاكيت شتوي رجالي',cat:'البسة',price:199,old:299,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600',tag:'خصم'},
 ];
 let cats=['الكل','لابتوبات','كمبيوترات','اكسسوارات','احذية','البسة'];
-// المنتجات والأقسام المضافة من داخل المتجر
-let myP=JSON.parse(localStorage.getItem('myProducts')||'[]');
-myP.forEach(p=>products.push(p));
-let myC=JSON.parse(localStorage.getItem('myCats')||'[]');
-myC.forEach(c=>{if(!cats.includes(c)) cats.push(c)});
-let active='الكل';
-let cart=JSON.parse(localStorage.getItem('cart')||'[]');
-
+let myP=JSON.parse(localStorage.getItem('myProducts')||'[]');myP.forEach(p=>products.push(p));
+let myC=JSON.parse(localStorage.getItem('myCats')||'[]');myC.forEach(c=>{if(!cats.includes(c))cats.push(c)});
+let active='الكل';let cart=JSON.parse(localStorage.getItem('cart')||'[]');
 function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==active?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
 function setCat(c){active=c;render()}
-function render(){
-renderCats();
-let q=document.getElementById('q').value.toLowerCase();
-let list=products.filter(p=>(active=='الكل'||p.cat==active)&&p.name.toLowerCase().includes(q));
-if(document.getElementById('sort').value=='low') list.sort((a,b)=>a.price-b.price);
-if(document.getElementById('sort').value=='high') list.sort((a,b)=>b.price-a.price);
-document.getElementById('grid').innerHTML=list.map(p=>`
-<div class="card"><img src="${p.img}"><div class="p"><span class="tag">${p.tag} • ${p.cat}</span><h3 style="margin:8px 0;font-size:15px">${p.name}</h3><div><span class="price">${p.price} د.إ</span> <span class="old">${p.old} د.إ</span></div><button class="add" onclick="addToCart(${p.id})">🛒 أضف للسلة</button></div></div>`).join('')||'<p style="padding:20px">لا يوجد منتجات بهذا القسم، كبس ➕ منتج وضيف.</p>';
-updateCart();
-}
+function render(){renderCats();let q=document.getElementById('q').value.toLowerCase();let list=products.filter(p=>(active=='الكل'||p.cat==active)&&p.name.toLowerCase().includes(q));if(document.getElementById('sort').value=='low')list.sort((a,b)=>a.price-b.price);if(document.getElementById('sort').value=='high')list.sort((a,b)=>b.price-a.price);document.getElementById('grid').innerHTML=list.map(p=>`<div class="card"><img src="${p.img}"><div class="p"><span class="tag">${p.tag} • ${p.cat}</span><h3 style="margin:8px 0;font-size:15px">${p.name}</h3><div><span class="price">${p.price} د.إ</span> <span class="old">${p.old} د.إ</span></div><button class="add" onclick="addToCart(${p.id})">🛒 أضف للسلة</button></div></div>`).join('')||'<p style="padding:20px">لا يوجد منتجات بهذا القسم</p>';updateCart()}
 function addToCart(id){let f=cart.find(i=>i.id==id);if(f)f.qty++;else cart.push({id,qty:1});localStorage.setItem('cart',JSON.stringify(cart));updateCart();alert('تمت الإضافة للسلة ✅')}
-function updateCart(){
-document.getElementById('count').innerText=cart.reduce((s,i)=>s+i.qty,0);
-let total=0,html='';
-cart.forEach(i=>{let p=products.find(x=>x.id==i.id);if(!p)return;total+=p.price*i.qty;html+=`<div class="row"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>${p.price} د.إ</div><div class="qty"><button onclick="ch(${i.id},-1)">-</button> ${i.qty} <button onclick="ch(${i.id},1)">+</button></div><button onclick="del(${i.id})">🗑️</button></div>`});
-document.getElementById('cartItems').innerHTML=html||'سلتك فاضية';
-document.getElementById('total').innerText=total;
-}
+function updateCart(){document.getElementById('count').innerText=cart.reduce((s,i)=>s+i.qty,0);let total=0,html='';cart.forEach(i=>{let p=products.find(x=>x.id==i.id);if(!p)return;total+=p.price*i.qty;html+=`<div class="row"><img src="${p.img}"><div style="flex:1"><b>${p.name}</b><br>${p.price} د.إ</div><div class="qty"><button onclick="ch(${i.id},-1)">-</button> ${i.qty} <button onclick="ch(${i.id},1)">+</button></div><button onclick="del(${i.id})">🗑️</button></div>`});document.getElementById('cartItems').innerHTML=html||'سلتك فاضية';document.getElementById('total').innerText=total}
 function ch(id,d){let f=cart.find(i=>i.id==id);f.qty+=d;if(f.qty<=0)cart=cart.filter(i=>i.id!=id);localStorage.setItem('cart',JSON.stringify(cart));updateCart()}
 function del(id){cart=cart.filter(i=>i.id!=id);localStorage.setItem('cart',JSON.stringify(cart));updateCart()}
 function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show')}
 function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
-function checkout(){
-let name=document.getElementById('cName').value,phone=document.getElementById('cPhone').value,addr=document.getElementById('cAddr').value;
-if(!name||!phone||!addr){alert('عبي اسمك ورقمك وعنوانك أولاً');return}
-let pay=document.querySelector('input[name="pay"]:checked').value;
-let msg='🛍️ طلب جديد من TechSouq%0A%0A';
-cart.forEach(i=>{let p=products.find(x=>x.id==i.id);msg+=`• ${p.name} x${i.qty} = ${p.price*i.qty} د.إ%0A`});
-msg+=`%0Aالمجموع: ${document.getElementById('total').innerText} درهم%0Aالدفع: ${pay}%0Aالاسم: ${name}%0Aالموبايل: ${phone}%0Aالعنوان: ${addr}`;
-window.open('https://wa.me/971500000000?text='+msg,'_blank');
-}
-function addProduct(){
-let name=prompt('اسم المنتج:');if(!name)return;
-let price=prompt('السعر بالدرهم:');if(!price)return;
-let cat=prompt('القسم: مثلا احذية / البسة / لابتوبات');if(!cat)cat='الكل';
-let img=prompt('رابط صورة المنتج (او اتركو فاضي):')||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600';
-let custom=JSON.parse(localStorage.getItem('myProducts')||'[]');
-custom.push({id:Date.now(),name,cat,price:Number(price),old:Number(price)+100,img,tag:'جديد'});
-localStorage.setItem('myProducts',JSON.stringify(custom));location.reload();
-}
-function addCategory(){
-let c=prompt('اسم القسم الجديد: مثلا احذية');if(!c)return;
-let all=JSON.parse(localStorage.getItem('myCats')||'[]');all.push(c);localStorage.setItem('myCats',JSON.stringify(all));location.reload();
-}
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='inline-block';});
-function installApp(){if(deferredPrompt)deferredPrompt.prompt();else alert('من متصفح الموبايل كبس مشاركة > Add to Home Screen')}
+function checkout(){let name=document.getElementById('cName').value,phone=document.getElementById('cPhone').value,addr=document.getElementById('cAddr').value;if(!name||!phone||!addr){alert('عبي اسمك ورقمك وعنوانك أولاً');return}let pay=document.querySelector('input[name="pay"]:checked').value;let msg='🛍️ طلب جديد من TechSouq%0A%0A';cart.forEach(i=>{let p=products.find(x=>x.id==i.id);msg+=`• ${p.name} x${i.qty} = ${p.price*i.qty} د.إ%0A`});msg+=`%0Aالمجموع: ${document.getElementById('total').innerText} درهم%0Aالدفع: ${pay}%0Aالاسم: ${name}%0Aالموبايل: ${phone}%0Aالعنوان: ${addr}`;window.open('https://wa.me/971500000000?text='+msg,'_blank')}
+function addProduct(){let name=prompt('اسم المنتج:');if(!name)return;let price=prompt('السعر بالدرهم:');if(!price)return;let cat=prompt('القسم: مثلا احذية / البسة / لابتوبات');if(!cat)cat='الكل';let img=prompt('رابط صورة المنتج (او اتركو فاضي):')||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600';let custom=JSON.parse(localStorage.getItem('myProducts')||'[]');custom.push({id:Date.now(),name,cat,price:Number(price),old:Number(price)+100,img,tag:'جديد'});localStorage.setItem('myProducts',JSON.stringify(custom));location.reload()}
+function addCategory(){let c=prompt('اسم القسم الجديد: مثلا احذية');if(!c)return;let all=JSON.parse(localStorage.getItem('myCats')||'[]');all.push(c);localStorage.setItem('myCats',JSON.stringify(all));location.reload()}
+let deferredPrompt;window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt()}else{alert('من الموبايل: كبس مشاركة > Add to Home Screen\nمن الكمبيوتر: كبس ⋮ فوق > تثبيت TechSouq')}}
 render();
 </script>
 </body>
