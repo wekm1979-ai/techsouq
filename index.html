@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TechSouq</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a2a5e">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#f7f8fa;color:#0a2a5e;padding-bottom:75px}
@@ -14,6 +16,7 @@ body.dark .search input{background:#1e293b;color:#fff}
 .search{flex:1;background:#f1f3f6;border-radius:12px;padding:10px;display:flex;gap:8px}
 .search input{border:0;outline:0;background:transparent;flex:1;font-size:14px}
 .topbtn{border:0;background:#0a2a5e;color:#fff;height:38px;padding:0 10px;border-radius:12px;font-weight:bold;cursor:pointer;white-space:nowrap}
+#installBtn{display:none;margin:10px 14px;width:calc(100% - 28px);background:#0a2a5e;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer}
 .hero{margin:12px 14px;border-radius:18px;overflow:hidden;position:relative;height:170px}
 .hero img{width:100%;height:100%;object-fit:cover}
 .hero div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:#0004;text-shadow:0 2px 8px #000}
@@ -52,6 +55,7 @@ body.dark .search input{background:#1e293b;color:#fff}
 <button class="topbtn" onclick="toggleCur()" id="curBtn">د.إ 🇦🇪</button>
 <button class="topbtn" onclick="toggleDark()" id="darkBtn">🌙</button>
 </div>
+<button id="installBtn">⬇️ تثبيت التطبيق على موبايلك</button>
 <div class="hero"><img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1000"><div><h2>عروض رأس السنة</h2><p>عروض رأس السنة 2027</p></div></div>
 <div class="title">الماركات</div>
 <div class="brands">
@@ -100,6 +104,19 @@ box.innerHTML=list.map((p,i)=>{let idx=all.indexOf(p);return `<div class="card">
 }
 function addCart(i){cart.push(all[i]);document.getElementById('c').innerText=cart.length;alert('تمت الإضافة ✅')}
 function order(){if(!cart.length){alert('السلة فاضية');return}let t='بدي اطلب ('+cur+'):\n'+cart.map(p=>'- '+p.name+' - '+fmt(p.price)).join('\n')+'\n\nالدفع: فيزا / كاش';window.open('https://wa.me/971500000000?text='+encodeURIComponent(t),'_blank')}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'block';
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('installBtn').style.display = 'none';
+});
 load();
 </script>
 </body>
