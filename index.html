@@ -2,131 +2,127 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TechSouq</title>
-<link rel="icon" href="icon-512.png">
-<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSouq - تك سوق</title>
 <link rel="manifest" href="manifest.json">
 <style>
-*{box-sizing:border-box;font-family:system-ui,Arial}
-body{margin:0;background:#f8fafc;color:#0f172a}
-header{background:#0f172a;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20}
-header img{width:32px;height:32px;border-radius:8px;background:#fff}
-header b{font-size:20px}
-.topbtn{margin-inline-start:auto;display:flex;gap:6px}
-.topbtn button{border:0;padding:8px 12px;border-radius:20px;cursor:pointer;font-weight:700}
-.green{background:#16a34a;color:#fff}
-.white{background:#fff;color:#0f172a}
-.search{padding:12px;background:#fff;display:flex;gap:8px;align-items:center}
-.search input{flex:1;padding:11px;border:1px solid #e2e8f0;border-radius:12px}
-.search select{padding:11px;border:1px solid #e2e8f0;border-radius:12px}
-.cats{padding:0 12px 12px;background:#fff;display:flex;gap:8px;overflow:auto}
-.cats button{border:0;padding:9px 14px;border-radius:20px;background:#f1f5f9;white-space:nowrap;cursor:pointer}
-.cats button.on{background:#0f172a;color:#fff}
-.wrap{padding:14px;max-width:1100px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.card img{width:100%;height:180px;object-fit:cover;background:#f1f5f9}
-.card div{padding:12px}
-.cat{font-size:12px;color:#94a3b8}
-.card b{font-size:15px}
-.price{font-weight:800;margin:6px 0}
-.btn{width:100%;padding:10px;border:0;border-radius:10px;background:#0f172a;color:#fff;cursor:pointer;margin-top:6px;font-weight:700}
-.wa{background:#25D366}
-.hidden{display:none}
-.box{background:#fff;padding:16px;border-radius:16px;margin:14px}
-.box input,.box select{width:100%;padding:11px;margin:5px 0;border:1px solid #e2e8f0;border-radius:10px}
+*{box-sizing:border-box;font-family:system-ui,Tahoma}body{margin:0;background:#f6f6f6}
+header{background:#111;color:#fff;padding:14px;position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-weight:900;font-size:22px} .logo span{color:#00c853}
+button{border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}
+.green{background:#00c853;color:#fff}.dark{background:#222;color:#fff}.white{background:#fff;border:1px solid #ddd}
+.cats{display:flex;gap:8px;overflow:auto;padding:12px}.cats button{background:#fff;border:1px solid #ddd}.cats button.on{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:12px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0001}.card img{width:100%;height:150px;object-fit:cover;background:#eee}.card .p{padding:10px}.price{color:#00a651;font-weight:900;font-size:18px}
+.row{display:flex;gap:6px;margin-top:8px}.row button{flex:1}.wa{background:#25D366;color:#fff}
+.admin{display:none;padding:12px;background:#fff;margin:12px;border-radius:12px}.admin input,.admin select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+#cartBox{background:#fff;margin:12px;padding:12px;border-radius:12px;display:none}
 </style>
 </head>
 <body>
 <header>
-<img src="icon-512.png" id="logo">
-<b>TechSouq</b>
-<div class="topbtn">
-<button class="green" onclick="installApp()">تثبيت التطبيق</button>
-<button class="white hidden" id="btnAddProd" onclick="showAdd('prod')">+ منتج</button>
-<button class="white hidden" id="btnAddSec" onclick="showAdd('sec')">+ قسم</button>
-<button class="green" onclick="openCart()">السلة (<span id="cartN">0</span>)</button>
+<div class="top">
+<div class="logo">Tech<span>Souq</span></div>
+<div style="display:flex;gap:6px">
+<button class="green" id="installBtn" style="display:none">تثبيت التطبيق</button>
+<button class="white" onclick="toggleCart()">السلة (<span id="cartCount">0</span>)</button>
+</div>
 </div>
 </header>
 
-<div class="search">
-<input id="q" placeholder="دور على أي منتج..." oninput="render()">
-<select id="sort" onchange="render()"><option value="new">ترتيب: الأحدث</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select>
-<select id="cur" onchange="render()"><option value="AED">AED</option><option value="USD">USD</option></select>
+<div id="adminPanel" class="admin">
+<h3>لوحة المدير - الحفظ بقلب الموقع</h3>
+<label>Token من GitHub (مرة وحدة بس):</label>
+<input id="ghToken" type="password" placeholder="الصق الـ Token هون">
+<button class="green" onclick="saveToken()">حفظ الـ Token</button>
+<p id="tokenStatus" style="color:green"></p>
+<hr>
+<input id="pName" placeholder="اسم المنتج">
+<input id="pPrice" type="number" placeholder="السعر بالدرهم">
+<input id="pImg" placeholder="رابط صورة أو اختار من المكتبة">
+<input id="pFile" type="file" accept="image/*">
+<select id="pCat"></select>
+<input id="newCat" placeholder="قسم جديد - مثلاً: فساتين">
+<button class="green" onclick="addCategory()">+ قسم</button>
+<button class="dark" onclick="addProduct()" style="width:100%;margin-top:10px">+ إضافة منتج وحفظه للكل</button>
+<p id="saveStatus"></p>
 </div>
+
 <div class="cats" id="cats"></div>
-<div class="wrap"><div class="grid" id="grid"></div></div>
-
-<div class="wrap hidden" id="adminBox">
-<div class="box">
-<h2 id="adminTitle">إضافة منتج - للمدير فقط</h2>
-<input id="aSection" placeholder="القسم: مثال لابتوبات">
-<input id="aCat" placeholder="الصنف: مثال HP">
-<input id="aName" placeholder="اسم المنتج">
-<input id="aPrice" type="number" placeholder="السعر بالدرهم">
-<input id="aImg" placeholder="رابط صورة">
-<input type="file" id="aFile" accept="image/*">
-<button class="btn" onclick="addProduct()">حفظ المنتج</button>
-<button class="btn" style="background:#ef4444" onclick="hideAdmin()">إغلاق</button>
-</div>
-</div>
-
-<div class="wrap hidden" id="cartBox">
-<div class="box"><h2>السلة</h2><div id="cartItems"></div>
-<h3>طريقة الدفع</h3>
-<label><input type="radio" name="pay" value="عند الاستلام" checked> الدفع عند الاستلام</label><br>
-<label><input type="radio" name="pay" value="بطاقة"> بطاقة إلكترونية</label>
-<div id="cardForm" class="hidden"><input placeholder="رقم البطاقة"><input placeholder="الاسم"><input placeholder="MM/YY"><input placeholder="CVV"></div>
-<input id="custName" placeholder="اسمك"><input id="custPhone" placeholder="رقم واتساب">
-<button class="btn" onclick="checkout()">إتمام الطلب</button>
-<button class="btn wa" onclick="orderWhats()">اطلب عبر واتساب</button>
-</div>
-</div>
+<div id="cartBox"></div>
+<div class="grid" id="grid"></div>
 
 <script>
-let products=JSON.parse(localStorage.getItem('techsouq')||'[]');
-if(!products.length){products=[
-{section:'لابتوبات',cat:'HP',name:'لابتوب HP ProBook 14',price:1899,img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600'},
-{section:'لابتوبات',cat:'Dell',name:'لابتوب Dell Latitude',price:2199,img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600'},
-{section:'كمبيوترات',cat:'Gaming',name:'كمبيوتر Gaming RGB',price:3499,img:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600'},
-{section:'كمبيوترات',cat:'شاشات',name:'شاشة 27 بوصة 165Hz',price:899,img:'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600'}
-];}
-let cart=[];let curCat='الكل';let deferred=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
-function installApp(){if(deferred)deferred.prompt();else alert('من متصفح Chrome: كبس النقاط الثلاث > Install / تثبيت');}
-function fmt(p){let c=document.getElementById('cur').value;return c=='AED'?p+' د.إ':(p/3.67).toFixed(0)+' $';}
-function save(){localStorage.setItem('techsouq',JSON.stringify(products));}
+const OWNER="wekm1979-ai", REPO="techsouq", BRANCH="main";
+let products=[], cats=["الكل","لابتوبات","كمبيوترات"], activeCat="الكل", cart=[];
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block'});
+document.getElementById('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null}};
+
+const isAdmin=new URLSearchParams(location.search).has('admin');
+if(isAdmin){
+  let pass=prompt("كلمة سر المدير:");
+  if(pass==="1234"){document.getElementById('adminPanel').style.display='block';
+    let t=localStorage.getItem('gh_token'); if(t) document.getElementById('ghToken').value=t;
+  } else alert("كلمة سر غلط");
+}
+function saveToken(){let t=document.getElementById('ghToken').value.trim(); if(!t) return alert("الصق الـ Token"); localStorage.setItem('gh_token',t); document.getElementById('tokenStatus').innerText="تم حفظ الـ Token ✅";}
+
+async function loadProducts(){
+  try{
+    let r=await fetch('products.json?t='+Date.now());
+    let data=await r.json();
+    if(Array.isArray(data) && data.length>0) products=data;
+    else products=[{name:"HP ProBook 14",price:1899,cat:"لابتوبات",img:"https://via.placeholder.com/400x300?text=HP"}];
+  }catch(e){ products=[{name:"HP ProBook 14",price:1899,cat:"لابتوبات",img:"https://via.placeholder.com/400x300?text=HP"}]; }
+  products.forEach(p=>{if(p.cat && !cats.includes(p.cat)) cats.push(p.cat)});
+  renderCats(); render();
+}
+function renderCats(){
+  document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===activeCat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+  let sel=document.getElementById('pCat'); if(sel) sel.innerHTML=cats.filter(c=>c!=="الكل").map(c=>`<option>${c}</option>`).join('');
+}
+function setCat(c){activeCat=c; renderCats(); render();}
 function render(){
-let q=document.getElementById('q').value.toLowerCase();
-let cats=['الكل',...new Set(products.map(p=>p.section))];
-document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==curCat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('');
-let list=products.filter(p=>(curCat=='الكل'||p.section==curCat)&&p.name.toLowerCase().includes(q));
-if(document.getElementById('sort').value=='low')list.sort((a,b)=>a.price-b.price);
-if(document.getElementById('sort').value=='high')list.sort((a,b)=>b.price-a.price);
-document.getElementById('grid').innerHTML=list.map((p,i)=>{let idx=products.indexOf(p);return `<div class="card"><img src="${p.img}"><div><div class="cat">${p.section} • ${p.cat}</div><b>${p.name}</b><div class="price">${fmt(p.price)}</div><button class="btn" onclick="addCart(${idx})">🛒 أضف للسلة</button><button class="btn wa" onclick="buyOne(${idx})">اطلب واتساب</button></div></div>`}).join('')||'لا يوجد منتجات';
-document.getElementById('cartN').innerText=cart.length;
+  let list=products.filter(p=>activeCat==="الكل"||p.cat===activeCat);
+  document.getElementById('grid').innerHTML=list.map((p,i)=>`
+  <div class="card"><img src="${p.img||''}"><div class="p"><b>${p.name}</b><div class="price">${p.price} د.إ</div>
+  <div class="row"><button class="green" onclick="addToCart(${products.indexOf(p)})">أضف للسلة</button>
+  <button class="wa" onclick="orderWA('${p.name}',${p.price})">اطلب واتساب</button></div>
+  ${isAdmin?`<button class="white" style="width:100%;margin-top:6px" onclick="delProduct(${products.indexOf(p)})">حذف</button>`:''}
+  </div></div>`).join('') || '<p style="padding:20px">لا يوجد منتجات بهالقسم بعد</p>';
+  document.getElementById('cartCount').innerText=cart.length;
 }
-function setCat(c){curCat=c;render();}
-function addCart(i){cart.push(products[i]);render();alert('تمت الإضافة');}
-function buyOne(i){let p=products[i];window.open('https://wa.me/971500000000?text='+encodeURIComponent('بدي اطلب: '+p.name+' - '+fmt(p.price)));}
-function openCart(){document.getElementById('cartBox').classList.toggle('hidden');document.getElementById('cartItems').innerHTML=cart.map(p=>`<p>${p.name} - ${fmt(p.price)}</p>`).join('')||'السلة فارغة';window.scrollTo(0,document.body.scrollHeight);}
-function checkout(){alert('تم استلام طلبك!');cart=[];render();}
-function orderWhats(){let t=cart.map(p=>p.name+' - '+fmt(p.price)).join('\n');window.open('https://wa.me/971500000000?text='+encodeURIComponent('طلبي:\n'+t));}
-function showAdd(t){document.getElementById('adminBox').classList.remove('hidden');window.scrollTo(0,document.body.scrollHeight);}
-function hideAdmin(){document.getElementById('adminBox').classList.add('hidden');}
-function addProduct(){
-let f=document.getElementById('aFile').files[0];
-let done=(img)=>{products.push({section:document.getElementById('aSection').value||'عام',cat:document.getElementById('aCat').value||'عام',name:document.getElementById('aName').value,price:Number(document.getElementById('aPrice').value||0),img:img||document.getElementById('aImg').value||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600'});save();render();alert('تمت الإضافة');hideAdmin();};
-if(f){let r=new FileReader();r.onload=e=>done(e.target.result);r.readAsDataURL(f);}else done('');
+function addToCart(i){cart.push(products[i]); render(); alert("تمت الإضافة للسلة ✅");}
+function toggleCart(){let b=document.getElementById('cartBox'); b.style.display=b.style.display==='block'?'none':'block';
+  b.innerHTML=cart.length?cart.map(c=>`<div>${c.name} - ${c.price} د.إ</div>`).join('')+`<br><b>المجموع: ${cart.reduce((s,c)=>s+Number(c.price),0)} د.إ</b><br><br><button class="wa" onclick="orderAllWA()">اطلب الكل واتساب</button>`:'السلة فارغة';}
+function orderWA(name,price){window.open(`https://wa.me/971500000000?text=${encodeURIComponent("بدي "+name+" بسعر "+price+" د.إ")}`,'_blank');}
+function orderAllWA(){window.open(`https://wa.me/971500000000?text=${encodeURIComponent("بدي اطلب: "+cart.map(c=>c.name).join(" + "))}`,'_blank');}
+function addCategory(){let v=document.getElementById('newCat').value.trim(); if(!v) return; if(!cats.includes(v)) cats.push(v); renderCats(); document.getElementById('newCat').value='';}
+document.getElementById('pFile')?.addEventListener('change',e=>{let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=()=>{document.getElementById('pImg').value=r.result}; r.readAsDataURL(f);});
+
+async function getSHA(){
+  let r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/products.json?ref=${BRANCH}`,{headers:{Authorization:`Bearer ${localStorage.getItem('gh_token')}`}});
+  let j=await r.json(); return j.sha;
 }
-document.querySelectorAll('input[name="pay"]').forEach(r=>r.addEventListener('change',e=>{document.getElementById('cardForm').classList.toggle('hidden',e.target.value!='بطاقة');}));
-// دخول المدير فقط
-let clicks=0;
-document.getElementById('logo').addEventListener('click',()=>{clicks++;setTimeout(()=>clicks=0,2000);if(clicks>=5)askPass();});
-if(location.search.includes('admin'))askPass();
-function askPass(){let p=prompt('كلمة سر المدير:');if(p==='1234'){document.getElementById('btnAddProd').classList.remove('hidden');document.getElementById('btnAddSec').classList.remove('hidden');alert('أهلا مدير، هلا ظهر زر + منتج و + قسم، بس إلك');}else if(p!==null)alert('كلمة السر غلط');}
-render();
+async function saveToGitHub(){
+  let token=localStorage.getItem('gh_token'); if(!token) return alert("حط الـ Token أولاً بالأعلى");
+  document.getElementById('saveStatus').innerText="جاري الحفظ على الإنترنت... ⏳";
+  let sha=await getSHA();
+  let content=btoa(unescape(encodeURIComponent(JSON.stringify(products,null,2))));
+  let r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/products.json`,{method:"PUT",headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},body:JSON.stringify({message:"تحديث منتجات",content,sha,branch:BRANCH})});
+  if(r.ok){document.getElementById('saveStatus').innerText="تم الحفظ! الكل رح يشوفو ✅";} else {document.getElementById('saveStatus').innerText="فشل الحفظ، تأكد من الـ Token"; alert("خطأ بالحفظ: "+await r.text());}
+}
+async function addProduct(){
+  let name=document.getElementById('pName').value.trim(), price=document.getElementById('pPrice').value, img=document.getElementById('pImg').value, cat=document.getElementById('pCat').value;
+  if(!name||!price) return alert("اكتب الاسم والسعر");
+  products.push({name,price:Number(price),cat,img:img||"https://via.placeholder.com/400x300?text=TechSouq"});
+  await saveToGitHub(); renderCats(); render();
+  document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pImg').value='';
+}
+async function delProduct(i){if(!confirm("حذف المنتج؟")) return; products.splice(i,1); await saveToGitHub(); render();}
+loadProducts();
 </script>
 </body>
 </html>
