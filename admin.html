@@ -1,26 +1,34 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>الادمن</title>
-<style>*{box-sizing:border-box;font-family:sans-serif}body{background:#f7f8fa;padding:14px;color:#0a2a5e}input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}.add{background:#0a2a5e;color:#fff}.copy{background:#25D366;color:#fff}.card{background:#fff;padding:10px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.card img{width:70px;height:70px;object-fit:cover;border-radius:10px}.del{background:#ef4444;color:#fff;padding:8px 12px;width:auto}</style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin</title>
+<style>*{box-sizing:border-box;font-family:sans-serif}body{background:#f7f8fa;padding:14px;color:#0a2a5e}input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}.add{background:#0a2a5e;color:#fff}.copy{background:#25D366;color:#fff}.clear{background:#ef4444;color:#fff}.card{background:#fff;padding:10px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.card img{width:70px;height:70px;object-fit:cover;border-radius:10px}.del{background:#ef4444;color:#fff;padding:8px 12px;width:auto}#preview{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}</style>
 </head>
 <body>
-<h2>🛠️ لوحة الادمن - TechSouq</h2>
-<p>ضيف منتج، بعدين انسخ الكود وحطو بـ products.json</p>
-<input id="name" placeholder="اسم المنتج - مثال: لابتوب Dell">
-<input id="price" type="number" placeholder="السعر بالدرهم - مثال: 1500">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 id="t1">🛠️ لوحة الادمن</h2><button style="width:auto;background:#0a2a5e;color:#fff;padding:8px 14px" onclick="toggleLang()" id="langBtn">EN</button></div>
+<p id="t2">ضيف منتج، بعدين انسخ الكود وحطو بـ products.json</p>
+<input id="name" placeholder="اسم المنتج / Product name">
+<input id="nameEn" placeholder="Product name in English">
+<input id="price" type="number" placeholder="السعر بالدرهم / Price AED">
 <select id="cat"><option>لابتوبات</option><option>فساتين</option><option>احذية</option><option>اكسسوارات</option></select>
-<input id="img" placeholder="رابط الصورة - انسخو من غوغل">
-<button class="add" onclick="add()">+ إضافة المنتج</button>
-<button class="copy" onclick="copyJson()">📋 نسخ كل المنتجات</button>
+<label style="font-weight:bold">📸 حمّل صورة من موبايلك:</label>
+<input type="file" id="file" accept="image/*" onchange="readFile(this)">
+<img id="preview">
+<input id="img" placeholder="أو الصق رابط صورة">
+<button class="add" onclick="add()" id="t3">+ إضافة المنتج</button>
+<button class="copy" onclick="copyJson()" id="t4">📋 نسخ كل المنتجات</button>
+<button class="clear" onclick="clearAll()" id="t5">🗑️ مسح كل المنتجات القديمة</button>
 <div id="list"></div>
-<textarea id="out" style="width:100%;height:120px;margin-top:10px;padding:10px;border-radius:10px" placeholder="هون رح يطلع الكود للنسخ"></textarea>
+<textarea id="out" style="width:100%;height:120px;margin-top:10px;padding:10px;border-radius:10px"></textarea>
 <script>
-let all=[];
+let all=[],uploadedImg='',lang='ar';
+function toggleLang(){lang=lang=='ar'?'en':'ar';document.getElementById('langBtn').innerText=lang=='ar'?'EN':'AR';document.getElementById('t1').innerText=lang=='ar'?'🛠️ لوحة الادمن':'🛠️ Admin Panel';document.getElementById('t2').innerText=lang=='ar'?'ضيف منتج، بعدين انسخ الكود وحطو بـ products.json':'Add product, then copy to products.json';document.getElementById('t3').innerText=lang=='ar'?'+ إضافة المنتج':'+ Add Product';document.getElementById('t4').innerText=lang=='ar'?'📋 نسخ كل المنتجات':'📋 Copy All';document.getElementById('t5').innerText=lang=='ar'?'🗑️ مسح كل المنتجات القديمة':'🗑️ Delete All Old'}
+function readFile(el){let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{uploadedImg=e.target.result;document.getElementById('preview').src=uploadedImg;document.getElementById('preview').style.display='block';document.getElementById('img').value=uploadedImg};r.readAsDataURL(f)}
 async function load(){try{let r=await fetch('products.json?t='+Date.now());all=await r.json()}catch(e){all=[]}show()}
-function show(){document.getElementById('list').innerHTML=all.map((p,i)=>`<div class="card"><img src="${p.image}"><div style="flex:1"><b>${p.name}</b><br>${p.price} د.إ - ${p.category}</div><button class="del" onclick="del(${i})">حذف</button></div>`).join('');document.getElementById('out').value=JSON.stringify(all,null,2)}
-function add(){let n=document.getElementById('name').value,p=document.getElementById('price').value,c=document.getElementById('cat').value,im=document.getElementById('img').value;if(!n||!p){alert('حط الاسم والسعر');return}all.push({name:n,price:Number(p),category:c,image:im});show();document.getElementById('name').value='';document.getElementById('price').value='';document.getElementById('img').value='';alert('تمت الإضافة ✅ لا تنسى تنسخ وتحط بـ products.json')}
+function show(){document.getElementById('list').innerHTML=all.map((p,i)=>`<div class="card"><img src="${p.image||''}"><div style="flex:1"><b>${p.name}</b><br>${p.price} د.إ - ${p.category}</div><button class="del" onclick="del(${i})">حذف</button></div>`).join('');document.getElementById('out').value=JSON.stringify(all,null,2)}
+function add(){let n=document.getElementById('name').value,p=document.getElementById('price').value,c=document.getElementById('cat').value,im=document.getElementById('img').value||uploadedImg,ne=document.getElementById('nameEn').value||n;if(!n||!p){alert('حط الاسم والسعر');return}all.push({name:n,nameEn:ne,price:Number(p),category:c,image:im});show();document.getElementById('name').value='';document.getElementById('nameEn').value='';document.getElementById('price').value='';document.getElementById('img').value='';uploadedImg='';document.getElementById('preview').style.display='none';alert('تمت الإضافة ✅')}
 function del(i){all.splice(i,1);show()}
-function copyJson(){let t=document.getElementById('out');t.select();document.execCommand('copy');alert('تم النسخ ✅ هلا روح على products.json والصقو هونيك')}
+function clearAll(){if(confirm('متأكد بدك تمسح كل المنتجات القديمة؟')){all=[];show();alert('تم المسح ✅ هلا انسخ والصق بـ products.json')}}
+function copyJson(){let t=document.getElementById('out');t.select();document.execCommand('copy');alert('تم النسخ ✅')}
 load();
 </script>
 </body>
