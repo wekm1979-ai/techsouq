@@ -1,122 +1,32 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TechSouq</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a2a5e">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:#f7f8fa;color:#0a2a5e;padding-bottom:75px}
-body.dark{background:#0f172a;color:#fff}
-body.dark .card,body.dark .topbar,body.dark .brand,body.dark .cat-item div,body.dark .paybox,body.dark .bottom{background:#1e293b;color:#fff}
-body.dark .search input{background:#1e293b;color:#fff}
-.topbar{background:#fff;padding:12px 14px;display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 1px 6px #0001}
-.search{flex:1;background:#f1f3f6;border-radius:12px;padding:10px;display:flex;gap:8px}
-.search input{border:0;outline:0;background:transparent;flex:1;font-size:14px}
-.topbtn{border:0;background:#0a2a5e;color:#fff;height:38px;padding:0 10px;border-radius:12px;font-weight:bold;cursor:pointer;white-space:nowrap}
-#installBtn{display:none;margin:10px 14px;width:calc(100% - 28px);background:#0a2a5e;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer}
-.hero{margin:12px 14px;border-radius:18px;overflow:hidden;position:relative;height:170px}
-.hero img{width:100%;height:100%;object-fit:cover}
-.hero div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:#0004;text-shadow:0 2px 8px #000}
-.hero h2{font-size:28px}
-.title{padding:6px 14px;font-size:19px;font-weight:900}
-.brands{display:flex;gap:10px;overflow:auto;padding:4px 14px 12px}
-.brand{min-width:110px;background:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:900;font-size:16px;box-shadow:0 1px 6px #0001;cursor:pointer}
-.brand small{display:block;color:#888;font-size:11px}
-.cats{display:flex;gap:12px;overflow:auto;padding:4px 14px 14px;text-align:center}
-.cat-item{min-width:78px;cursor:pointer}
-.cat-item div{width:68px;height:68px;background:#eef2ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:auto}
-.cat-item.active div{border:3px solid #0a2a5e}
-.cat-item p{font-size:12px;font-weight:bold;margin-top:5px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 14px}
-@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}.hero{height:230px}}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #0001;position:relative}
-.card img{width:100%;height:150px;object-fit:cover;background:#eee}
-.badge{position:absolute;top:8px;left:8px;background:#e11d48;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px}
-.info{padding:10px}
-.info h3{font-size:13px;min-height:32px}
-.price{color:#0a2a5e;font-weight:900;font-size:16px;margin-top:5px}
-.old{color:#999;font-size:11px;text-decoration:line-through}
-.add{width:100%;margin-top:8px;background:#0a2a5e;color:#fff;border:0;padding:9px;border-radius:10px;font-weight:bold;cursor:pointer}
-.paybox{margin:14px;background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:0 2px 8px #0001}
-.payicons{display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
-.payicons span{background:#f1f3f6;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:13px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:30}
-.bottom div{text-align:center;font-size:12px;color:#888;cursor:pointer}
-.bottom div.active{color:#0a2a5e;font-weight:bold}
-.empty{text-align:center;padding:30px;color:#888;grid-column:1/-1}
-</style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>TechSouq</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a2a5e">
+<style>*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#f7f8fa;color:#0a2a5e;padding-bottom:75px}body.dark{background:#0f172a;color:#fff}body.dark .card,body.dark .topbar,body.dark .brand,body.dark .cat-item div,body.dark .paybox,body.dark .bottom{background:#1e293b;color:#fff}body.dark .search input{background:#1e293b;color:#fff}.topbar{background:#fff;padding:12px 14px;display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 1px 6px #0001}.search{flex:1;background:#f1f3f6;border-radius:12px;padding:10px;display:flex;gap:8px}.search input{border:0;outline:0;background:transparent;flex:1;font-size:14px}.topbtn{border:0;background:#0a2a5e;color:#fff;height:38px;padding:0 10px;border-radius:12px;font-weight:bold;cursor:pointer;white-space:nowrap}#installBtn{display:none;margin:10px 14px;width:calc(100% - 28px);background:#0a2a5e;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer}.hero{margin:12px 14px;border-radius:18px;overflow:hidden;position:relative;height:170px}.hero img{width:100%;height:100%;object-fit:cover}.hero div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:#0004}.hero h2{font-size:28px}.title{padding:6px 14px;font-size:19px;font-weight:900}.brands{display:flex;gap:10px;overflow:auto;padding:4px 14px 12px}.brand{min-width:110px;background:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:900;font-size:16px;box-shadow:0 1px 6px #0001;cursor:pointer}.brand small{display:block;color:#888;font-size:11px}.cats{display:flex;gap:12px;overflow:auto;padding:4px 14px 14px;text-align:center}.cat-item{min-width:78px;cursor:pointer}.cat-item div{width:68px;height:68px;background:#eef2ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:auto}.cat-item.active div{border:3px solid #0a2a5e}.cat-item p{font-size:12px;font-weight:bold;margin-top:5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 14px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}.hero{height:230px}}.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #0001;position:relative}.card img{width:100%;height:150px;object-fit:cover;background:#eee}.badge{position:absolute;top:8px;left:8px;background:#e11d48;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px}.info{padding:10px}.info h3{font-size:13px;min-height:32px}.price{color:#0a2a5e;font-weight:900;font-size:16px;margin-top:5px}.old{color:#999;font-size:11px;text-decoration:line-through}.add{width:100%;margin-top:8px;background:#0a2a5e;color:#fff;border:0;padding:9px;border-radius:10px;font-weight:bold;cursor:pointer}.paybox{margin:14px;background:#fff;border-radius:16px;padding:14px;text-align:center;box-shadow:0 2px 8px #0001}.payicons{display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}.payicons span{background:#f1f3f6;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:13px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:30}.bottom div{text-align:center;font-size:12px;color:#888;cursor:pointer}.bottom div.active{color:#0a2a5e;font-weight:bold}.empty{text-align:center;padding:30px;color:#888;grid-column:1/-1}</style>
 </head>
 <body>
-<div class="topbar">
-<div class="search"><span>🔍</span><input id="q" placeholder="ابحث عن منتج..." oninput="show()"></div>
-<button class="topbtn" onclick="toggleCur()" id="curBtn">د.إ 🇦🇪</button>
-<button class="topbtn" onclick="toggleDark()" id="darkBtn">🌙</button>
-</div>
+<div class="topbar"><div class="search"><span>🔍</span><input id="q" placeholder="ابحث عن منتج..." oninput="show()"></div><button class="topbtn" onclick="toggleLang()" id="langBtn2">EN</button><button class="topbtn" onclick="toggleCur()" id="curBtn">د.إ 🇦🇪</button><button class="topbtn" onclick="toggleDark()" id="darkBtn">🌙</button></div>
 <button id="installBtn">⬇️ تثبيت التطبيق على موبايلك</button>
-<div class="hero"><img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1000"><div><h2>عروض رأس السنة</h2><p>عروض رأس السنة 2027</p></div></div>
-<div class="title">الماركات</div>
-<div class="brands">
-<div class="brand" onclick="setCat('لابتوبات')">DELL<small>ديل</small></div>
-<div class="brand" onclick="setCat('لابتوبات')">ASUS<small>أسوس</small></div>
-<div class="brand" onclick="setCat('لابتوبات')"> Apple<small>أبل</small></div>
-<div class="brand" onclick="setCat('لابتوبات')">acer<small>أيسر</small></div>
-<div class="brand" onclick="setCat('اكسسوارات')">HP<small>اتش بي</small></div>
-</div>
-<div class="title">التصنيفات</div>
-<div class="cats">
-<div class="cat-item active" onclick="setCat('الكل',this)"><div>✨</div><p>الكل</p></div>
-<div class="cat-item" onclick="setCat('لابتوبات',this)"><div>💻</div><p>لابتوبات</p></div>
-<div class="cat-item" onclick="setCat('فساتين',this)"><div>👗</div><p>فساتين</p></div>
-<div class="cat-item" onclick="setCat('احذية',this)"><div>👟</div><p>أحذية</p></div>
-<div class="cat-item" onclick="setCat('اكسسوارات',this)"><div>⌚</div><p>اكسسوارات</p></div>
-</div>
+<div class="hero"><img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1000"><div><h2 id="heroT">عروض رأس السنة</h2><p>عروض رأس السنة 2027</p></div></div>
+<div class="title" id="brandT">الماركات</div>
+<div class="brands"><div class="brand" onclick="setCat('لابتوبات')">DELL<small>ديل</small></div><div class="brand" onclick="setCat('لابتوبات')">ASUS<small>أسوس</small></div><div class="brand" onclick="setCat('لابتوبات')"> Apple<small>أبل</small></div><div class="brand" onclick="setCat('لابتوبات')">acer<small>أيسر</small></div><div class="brand" onclick="setCat('اكسسوارات')">HP<small>اتش بي</small></div></div>
+<div class="title" id="catT">التصنيفات</div>
+<div class="cats"><div class="cat-item active" onclick="setCat('الكل',this)"><div>✨</div><p data-ar="الكل" data-en="All">الكل</p></div><div class="cat-item" onclick="setCat('لابتوبات',this)"><div>💻</div><p data-ar="لابتوبات" data-en="Laptops">لابتوبات</p></div><div class="cat-item" onclick="setCat('فساتين',this)"><div>👗</div><p data-ar="فساتين" data-en="Dresses">فساتين</p></div><div class="cat-item" onclick="setCat('احذية',this)"><div>👟</div><p data-ar="أحذية" data-en="Shoes">أحذية</p></div><div class="cat-item" onclick="setCat('اكسسوارات',this)"><div>⌚</div><p data-ar="اكسسوارات" data-en="Accessories">اكسسوارات</p></div></div>
 <div class="title" id="secTitle">أبرز المنتجات</div>
 <div class="grid" id="products"></div>
-<div class="paybox">
-<b>💳 طرق الدفع المتوفرة</b>
-<div class="payicons"><span>💳 VISA</span><span>💳 Mastercard</span><span>🍎 Apple Pay</span><span>💵 كاش عند الاستلام</span></div>
-<p style="font-size:12px;color:#888;margin-top:8px">دفع آمن 100% - توصيل سريع لكل الإمارات</p>
-</div>
-<div class="bottom">
-<div class="active">🏠<br>الرئيسية</div>
-<div onclick="setCat('الكل')">⊞<br>التصنيفات</div>
-<div onclick="order()">🛒<br>سلة (<b id="c">0</b>)</div>
-<div>👤<br>حسابي</div>
-</div>
+<div class="paybox"><b id="payT">💳 طرق الدفع المتوفرة</b><div class="payicons"><span>💳 VISA</span><span>💳 Mastercard</span><span>🍎 Apple Pay</span><span>💵 كاش عند الاستلام</span></div></div>
+<div class="bottom"><div class="active">🏠<br><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></div><div onclick="setCat('الكل')">⊞<br><span data-ar="التصنيفات" data-en="Categories">التصنيفات</span></div><div onclick="order()">🛒<br><span data-ar="سلة" data-en="Cart">سلة</span> (<b id="c">0</b>)</div><div>👤<br><span data-ar="حسابي" data-en="Account">حسابي</span></div></div>
 <script>
-let all=[],cart=[],current='الكل',cur='AED';
+let all=[],cart=[],current='الكل',cur='AED',lang='ar';
+function toggleLang(){lang=lang=='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';document.getElementById('langBtn2').innerText=lang=='ar'?'EN':'AR';document.getElementById('heroT').innerText=lang=='ar'?'عروض رأس السنة':'New Year Offers';document.getElementById('brandT').innerText=lang=='ar'?'الماركات':'Brands';document.getElementById('catT').innerText=lang=='ar'?'التصنيفات':'Categories';document.getElementById('secTitle').innerText=lang=='ar'?'أبرز المنتجات':'Top Products';document.getElementById('payT').innerText=lang=='ar'?'💳 طرق الدفع المتوفرة':'💳 Payment Methods';document.getElementById('q').placeholder=lang=='ar'?'ابحث عن منتج...':'Search product...';document.querySelectorAll('[data-ar]').forEach(e=>e.innerText=lang=='ar'?e.dataset.ar:e.dataset.en);show()}
 function toggleCur(){cur=cur=='AED'?'USD':'AED';document.getElementById('curBtn').innerText=cur=='AED'?'د.إ 🇦🇪':'$ دولار';show()}
 function fmt(p){if(cur=='USD')return '$ '+(p/3.67).toFixed(2);return p+' د.إ'}
-function toggleDark(){document.body.classList.toggle('dark');document.getElementById('darkBtn').innerText=document.body.classList.contains('dark')?'☀️':'🌙';localStorage.setItem('dark',document.body.classList.contains('dark')?'1':'0')}
-if(localStorage.getItem('dark')=='1'){document.body.classList.add('dark');document.getElementById('darkBtn').innerText='☀️'}
+function toggleDark(){document.body.classList.toggle('dark');document.getElementById('darkBtn').innerText=document.body.classList.contains('dark')?'☀️':'🌙'}
 async function load(){try{let r=await fetch('products.json?t='+Date.now());all=await r.json()}catch(e){all=[]}show()}
-function setCat(c,el){current=c;document.querySelectorAll('.cat-item').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');show();window.scrollTo({top:600,behavior:'smooth'})}
-function show(){
-let q=(document.getElementById('q').value||'').toLowerCase();
-let list=all.filter(p=>(current=='الكل'||(p.category||'فساتين')==current)&&(p.name||'').toLowerCase().includes(q));
-let box=document.getElementById('products');
-document.getElementById('secTitle').innerText=current=='الكل'?'أبرز المنتجات':current;
-if(!list.length){box.innerHTML='<div class="empty">لا يوجد منتجات هنا بعد</div>';return}
-box.innerHTML=list.map((p,i)=>{let idx=all.indexOf(p);return `<div class="card">${i%3==0?'<span class="badge">تخفيض</span>':''}<img src="${p.image||'https://via.placeholder.com/400x300?text=TechSouq'}" onerror="this.src='https://via.placeholder.com/400x300?text=TechSouq'"><div class="info"><h3>${p.name}</h3><div class="price"><span class="old">${fmt(Math.round(p.price*1.2))}</span> ${fmt(p.price)}</div><button class="add" onclick="addCart(${idx})">أضف للسلة 🛒</button></div></div>`}).join('')
-}
-function addCart(i){cart.push(all[i]);document.getElementById('c').innerText=cart.length;alert('تمت الإضافة ✅')}
-function order(){if(!cart.length){alert('السلة فاضية');return}let t='بدي اطلب ('+cur+'):\n'+cart.map(p=>'- '+p.name+' - '+fmt(p.price)).join('\n')+'\n\nالدفع: فيزا / كاش';window.open('https://wa.me/971500000000?text='+encodeURIComponent(t),'_blank')}
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  document.getElementById('installBtn').style.display = 'block';
-});
-document.getElementById('installBtn').addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  document.getElementById('installBtn').style.display = 'none';
-});
+function setCat(c,el){current=c;document.querySelectorAll('.cat-item').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');show()}
+function show(){let q=(document.getElementById('q').value||'').toLowerCase();let list=all.filter(p=>(current=='الكل'||(p.category||'')==current)&&((p.name||'').toLowerCase().includes(q)||(p.nameEn||'').toLowerCase().includes(q)));let box=document.getElementById('products');if(!list.length){box.innerHTML='<div class="empty">لا يوجد منتجات / No products</div>';return}box.innerHTML=list.map((p,i)=>{let idx=all.indexOf(p);let nm=lang=='ar'?p.name:(p.nameEn||p.name);return `<div class="card">${i%3==0?'<span class="badge">تخفيض</span>':''}<img src="${p.image||'https://via.placeholder.com/400x300?text=TechSouq'}" onerror="this.src='https://via.placeholder.com/400x300?text=TechSouq'"><div class="info"><h3>${nm}</h3><div class="price"><span class="old">${fmt(Math.round(p.price*1.2))}</span> ${fmt(p.price)}</div><button class="add" onclick="addCart(${idx})">${lang=='ar'?'أضف للسلة 🛒':'Add to Cart 🛒'}</button></div></div>`}).join('')}
+function addCart(i){cart.push(all[i]);document.getElementById('c').innerText=cart.length;alert(lang=='ar'?'تمت الإضافة ✅':'Added ✅')}
+function order(){if(!cart.length){alert('السلة فاضية');return}let t='Order:\n'+cart.map(p=>'- '+p.name+' - '+fmt(p.price)).join('\n');window.open('https://wa.me/971500000000?text='+encodeURIComponent(t),'_blank')}
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block'});document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBtn').style.display='none'});
 load();
 </script>
 </body>
