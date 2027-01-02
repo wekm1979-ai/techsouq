@@ -59,7 +59,8 @@ function show(){let q=document.getElementById('q').value.toLowerCase();let list=
 function waProd(i){let p=all[i];window.open('https://wa.me/971500000000?text='+encodeURIComponent('مرحبا، بدي:\n'+p.name+' - '+fmt(p.price)),'_blank')}
 function addCart(i){cart.push(all[i]);document.getElementById('c').innerText=cart.length;document.getElementById('cTop').innerText=cart.length}
 function order(){if(!cart.length)return alert('السلة فاضية - حط منتج أول');let u=JSON.parse(localStorage.getItem('user')||'null');if(!u)return openLogin();if(payMethod=='CARD')return openCard();window.open('https://wa.me/971500000000?text='+encodeURIComponent('طلب كاش\n'+cart.map(p=>p.name+' '+fmt(p.price)).join('\n')+'\n'+u.name+' '+u.phone),'_blank');cart=[];document.getElementById('c').innerText=0;document.getElementById('cTop').innerText=0}
-load();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+  load();
 </script>
 </body>
 </html>
