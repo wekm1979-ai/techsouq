@@ -1,23 +1,27 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin</title>
-<style>*{box-sizing:border-box;font-family:sans-serif}body{background:#eef1f3;padding:14px;color:#0a2a5e}input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}.add{background:#0a2a5e;color:#fff}.save{background:#25D366;color:#fff}.copy{background:#f59e0b;color:#fff}.clear{background:#ef4444;color:#fff}.card{background:#fff;padding:10px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.card img{width:70px;height:70px;object-fit:cover;border-radius:10px}.del{background:#ef4444;color:#fff;padding:8px 10px;width:auto;font-size:12px}.edit{background:#0a2a5e;color:#fff;padding:8px 10px;width:auto;font-size:12px}#preview{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}.box{background:#fff;padding:10px;border-radius:10px;font-size:12px;margin-bottom:8px}</style>
+<style>*{box-sizing:border-box;font-family:sans-serif}body{background:#eef1f3;padding:14px;color:#0a2a5e}input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}.add{background:#0a2a5e;color:#fff}.save{background:#25D366;color:#fff}.copy{background:#f59e0b;color:#fff}.clear{background:#ef4444;color:#fff}.card{background:#fff;padding:10px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.card img,.card video{width:70px;height:70px;object-fit:cover;border-radius:10px}.del{background:#ef4444;color:#fff;padding:8px 10px;width:auto;font-size:12px}.edit{background:#0a2a5e;color:#fff;padding:8px 10px;width:auto;font-size:12px}#preview{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}#previewVideo{width:100%;max-height:200px;border-radius:12px;display:none;margin-top:8px}.box{background:#fff;padding:10px;border-radius:10px;font-size:12px;margin-bottom:8px}</style>
 </head>
 <body>
 <h2>🛠️ الادمن</h2>
-<div class="box">الماركة بتنكتب هون، وبتطلع لحالا عند الزبون. مثال: Toshiba، Lenovo، Samsung، Nike، أي شي بدك ياه.</div>
+<div class="box">📸 صورة: حمّل صورة<br>🎥 فيديو: حمّل فيديو قصير، اذا حطيت فيديو، بيطلع فيديو بدل الصورة عند الزبون.</div>
 <input id="f_token" placeholder="GitHub Token" type="password">
 <input id="f_name" placeholder="اسم المنتج بالعربي">
 <input id="f_nameEn" placeholder="Product name English">
-<input id="f_brand" placeholder="الماركة - مثال: Toshiba / Lenovo / Samsung / Nike">
-<textarea id="f_desc" rows="3" placeholder="وصف المنتج - المواصفات"></textarea>
+<input id="f_brand" placeholder="الماركة - مثال: Toshiba / Lenovo">
+<textarea id="f_desc" rows="3" placeholder="وصف المنتج"></textarea>
 <textarea id="f_descEn" rows="2" placeholder="Description English"></textarea>
 <input id="f_price" type="number" placeholder="السعر بالدرهم">
 <select id="f_cat"><option>لابتوبات</option><option>فساتين</option><option>احذية</option><option>اكسسوارات</option></select>
 <label><b>📸 حمّل صورة:</b></label>
 <input type="file" accept="image/*" onchange="readFile(this)">
 <img id="preview">
+<label><b>🎥 حمّل فيديو (اختياري):</b></label>
+<input type="file" accept="video/*" onchange="readVideo(this)">
+<video id="previewVideo" controls></video>
 <input id="f_img" placeholder="أو رابط صورة">
+<input id="f_video" placeholder="أو رابط فيديو .mp4">
 <button class="add" id="addBtn" onclick="addOrUpdate()">+ إضافة المنتج</button>
 <button class="save" onclick="saveToGithub()">💾 حفظ ونشر للموقع تلقائياً</button>
 <button class="copy" onclick="copyAll()">📋 نسخ كل المنتجات</button>
@@ -25,13 +29,14 @@
 <div id="list"></div><div id="status" style="margin-top:10px;font-weight:bold"></div>
 <script>
 const OWNER='wekm1979-ai',REPO='techsouq';
-let all=[],uploadedImg='',sha='',editIndex=-1;
+let all=[],uploadedImg='',uploadedVideo='',sha='',editIndex=-1;
 function el(id){return document.getElementById(id)}
 function readFile(e){let f=e.files[0];if(!f)return;let r=new FileReader();r.onload=x=>{uploadedImg=x.target.result;el('preview').src=uploadedImg;el('preview').style.display='block';el('f_img').value=uploadedImg};r.readAsDataURL(f)}
+function readVideo(e){let f=e.files[0];if(!f)return;if(f.size>8*1024*1024){alert('الفيديو كبير كتير، لازم أقل من 8 ميغا، حاول فيديو أقصر');return}let r=new FileReader();r.onload=x=>{uploadedVideo=x.target.result;el('previewVideo').src=uploadedVideo;el('previewVideo').style.display='block';el('f_video').value=uploadedVideo};r.readAsDataURL(f)}
 async function load(){el('f_token').value=localStorage.getItem('gh_token')||'';try{all=await(await fetch('products.json?t='+Date.now())).json()}catch(e){all=[]}show()}
-function show(){el('list').innerHTML=all.map((p,i)=>`<div class="card"><img src="${p.image||''}"><div style="flex:1"><b>${p.name}</b> - ${p.brand||''}<br><small style="color:#777">${p.desc||''}</small><br>${p.price} د.إ - ${p.category}</div><button class="edit" onclick="editP(${i})">✏️ تعديل</button><button class="del" onclick="del(${i})">حذف</button></div>`).join('')}
-function editP(i){let p=all[i];editIndex=i;el('f_name').value=p.name;el('f_nameEn').value=p.nameEn||'';el('f_brand').value=p.brand||'';el('f_desc').value=p.desc||'';el('f_descEn').value=p.descEn||'';el('f_price').value=p.price;el('f_cat').value=p.category;el('f_img').value=p.image||'';uploadedImg=p.image||'';if(p.image){el('preview').src=p.image;el('preview').style.display='block'}el('addBtn').innerText='💾 حفظ التعديل';window.scrollTo({top:0,behavior:'smooth'})}
-function addOrUpdate(){let n=el('f_name').value.trim(),pr=el('f_price').value;if(!n||!pr){alert('حط الاسم والسعر - الاسم: ['+n+'] السعر: ['+pr+']');return}let obj={name:n,nameEn:el('f_nameEn').value||n,brand:el('f_brand').value||'عام',desc:el('f_desc').value,descEn:el('f_descEn').value||el('f_desc').value,price:Number(pr),category:el('f_cat').value,image:el('f_img').value||uploadedImg};if(editIndex>=0){all[editIndex]=obj;editIndex=-1;el('addBtn').innerText='+ إضافة المنتج'}else{all.push(obj)}show();el('f_name').value='';el('f_nameEn').value='';el('f_brand').value='';el('f_desc').value='';el('f_descEn').value='';el('f_price').value='';el('f_img').value='';uploadedImg='';el('preview').style.display='none';alert('تم ✅ هلا كبس حفظ ونشر')}
+function show(){el('list').innerHTML=all.map((p,i)=>`<div class="card">${p.video?`<video src="${p.video}" muted></video>`:`<img src="${p.image||''}">`}<div style="flex:1"><b>${p.name}</b> - ${p.brand||''} ${p.video?'🎥 فيديو':''}<br><small style="color:#777">${p.desc||''}</small><br>${p.price} د.إ - ${p.category}</div><button class="edit" onclick="editP(${i})">✏️ تعديل</button><button class="del" onclick="del(${i})">حذف</button></div>`).join('')}
+function editP(i){let p=all[i];editIndex=i;el('f_name').value=p.name;el('f_nameEn').value=p.nameEn||'';el('f_brand').value=p.brand||'';el('f_desc').value=p.desc||'';el('f_descEn').value=p.descEn||'';el('f_price').value=p.price;el('f_cat').value=p.category;el('f_img').value=p.image||'';el('f_video').value=p.video||'';uploadedImg=p.image||'';uploadedVideo=p.video||'';if(p.image){el('preview').src=p.image;el('preview').style.display='block'}if(p.video){el('previewVideo').src=p.video;el('previewVideo').style.display='block'}el('addBtn').innerText='💾 حفظ التعديل';window.scrollTo({top:0,behavior:'smooth'})}
+function addOrUpdate(){let n=el('f_name').value.trim(),pr=el('f_price').value;if(!n||!pr){alert('حط الاسم والسعر');return}let obj={name:n,nameEn:el('f_nameEn').value||n,brand:el('f_brand').value||'عام',desc:el('f_desc').value,descEn:el('f_descEn').value||el('f_desc').value,price:Number(pr),category:el('f_cat').value,image:el('f_img').value||uploadedImg,video:el('f_video').value||uploadedVideo};if(editIndex>=0){all[editIndex]=obj;editIndex=-1;el('addBtn').innerText='+ إضافة المنتج'}else{all.push(obj)}show();el('f_name').value='';el('f_nameEn').value='';el('f_brand').value='';el('f_desc').value='';el('f_descEn').value='';el('f_price').value='';el('f_img').value='';el('f_video').value='';uploadedImg='';uploadedVideo='';el('preview').style.display='none';el('previewVideo').style.display='none';alert('تم ✅ هلا كبس حفظ ونشر')}
 function del(i){if(confirm('متأكد؟')){all.splice(i,1);show()}}
 function clearAll(){if(confirm('متأكد تمسح الكل؟')){all=[];show()}}
 function copyAll(){navigator.clipboard.writeText(JSON.stringify(all,null,2)).then(()=>alert('تم النسخ ✅'))}
