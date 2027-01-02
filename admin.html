@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin</title>
-<style>*{box-sizing:border-box;font-family:sans-serif}body{background:#eef1f3;padding:14px;color:#0a2a5e}input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}.add{background:#0a2a5e;color:#fff}.save{background:#25D366;color:#fff}.copy{background:#f59e0b;color:#fff}.clear{background:#ef4444;color:#fff}.card{background:#fff;padding:10px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.card img{width:70px;height:70px;object-fit:cover;border-radius:10px}.del{background:#ef4444;color:#fff;padding:8px 10px;width:auto;font-size:12px}.edit{background:#0a2a5e;color:#fff;padding:8px 10px;width:auto;font-size:12px}#preview{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}.box{background:#fff;padding:12px;border-radius:12px;margin-bottom:10px;font-size:13px}</style>
+<style>*{box-sizing:border-box;font-family:sans-serif}body{background:#eef1f3;padding:14px;color:#0a2a5e}input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}.add{background:#0a2a5e;color:#fff}.save{background:#25D366;color:#fff}.copy{background:#f59e0b;color:#fff}.clear{background:#ef4444;color:#fff}.card{background:#fff;padding:10px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.card img{width:70px;height:70px;object-fit:cover;border-radius:10px}.del{background:#ef4444;color:#fff;padding:8px 10px;width:auto;font-size:12px}.edit{background:#0a2a5e;color:#fff;padding:8px 10px;width:auto;font-size:12px}#preview{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}</style>
 </head>
 <body>
 <h2>🛠️ الادمن</h2>
-<div class="box"><b>كيف تحفظ؟ طريقتين:</b><br>1. إذا عندك توكن: حطو تحت، وكبس <b>حفظ ونشر تلقائياً</b><br>2. إذا ما عندك توكن: كبس <b>نسخ كل المنتجات</b>، وروح على <b>products.json</b> الصق و Commit<br><br><b>كيف تجيب التوكن؟</b> روح GitHub > Settings > Developer settings > Personal access tokens > Generate new token > حط صح على <b>repo</b> > Generate > انسخ التوكن والصقو هون</div>
-<input id="token" placeholder="GitHub Token - حطو هون مرة وحدة" type="password">
+<input id="token" placeholder="GitHub Token" type="password">
 <input id="name" placeholder="اسم المنتج بالعربي">
 <input id="nameEn" placeholder="Product name English">
+<textarea id="desc" rows="3" placeholder="وصف المنتج بالعربي - مثال: رام 16GB، تخزين 512GB، شاشة 15.6، بطارية 10 ساعات"></textarea>
+<textarea id="descEn" rows="2" placeholder="Description English - مثال: RAM 16GB, SSD 512GB"></textarea>
 <input id="price" type="number" placeholder="السعر بالدرهم">
 <select id="cat"><option>لابتوبات</option><option>فساتين</option><option>احذية</option><option>اكسسوارات</option></select>
 <label><b>📸 حمّل صورة:</b></label>
@@ -17,22 +18,21 @@
 <input id="img" placeholder="أو رابط صورة">
 <button class="add" id="addBtn" onclick="addOrUpdate()">+ إضافة المنتج</button>
 <button class="save" onclick="saveToGithub()">💾 حفظ ونشر للموقع تلقائياً</button>
-<button class="copy" onclick="copyAll()">📋 نسخ كل المنتجات - اذا ما عندك توكن</button>
+<button class="copy" onclick="copyAll()">📋 نسخ كل المنتجات</button>
 <button class="clear" onclick="clearAll()">🗑️ مسح الكل</button>
-<div id="list"></div>
-<div id="status" style="margin-top:10px;font-weight:bold"></div>
+<div id="list"></div><div id="status" style="margin-top:10px;font-weight:bold"></div>
 <script>
 const OWNER='wekm1979-ai',REPO='techsouq';
 let all=[],uploadedImg='',sha='',editIndex=-1;
-function readFile(el){let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{uploadedImg=e.target.result;document.getElementById('preview').src=uploadedImg;document.getElementById('preview').style.display='block';document.getElementById('img').value=uploadedImg};r.readAsDataURL(f)}
-async function load(){let t=localStorage.getItem('gh_token')||'';document.getElementById('token').value=t;try{let r=await fetch('products.json?t='+Date.now());all=await r.json()}catch(e){all=[]}show()}
-function show(){document.getElementById('list').innerHTML=all.map((p,i)=>`<div class="card"><img src="${p.image||''}"><div style="flex:1"><b>${p.name}</b><br>${p.price} د.إ - ${p.category}</div><button class="edit" onclick="editP(${i})">✏️ تعديل</button><button class="del" onclick="del(${i})">حذف</button></div>`).join('')}
-function editP(i){let p=all[i];editIndex=i;document.getElementById('name').value=p.name;document.getElementById('nameEn').value=p.nameEn||'';document.getElementById('price').value=p.price;document.getElementById('cat').value=p.category;document.getElementById('img').value=p.image||'';uploadedImg=p.image||'';if(p.image){document.getElementById('preview').src=p.image;document.getElementById('preview').style.display='block'}document.getElementById('addBtn').innerText='💾 حفظ التعديل';window.scrollTo({top:0,behavior:'smooth'});alert('هلا عدّل يلي بدك ياه، وكبس حفظ التعديل')}
-function addOrUpdate(){let n=document.getElementById('name').value,p=document.getElementById('price').value,c=document.getElementById('cat').value,im=document.getElementById('img').value||uploadedImg,ne=document.getElementById('nameEn').value||n;if(!n||!p){alert('حط الاسم والسعر');return}let obj={name:n,nameEn:ne,price:Number(p),category:c,image:im};if(editIndex>=0){all[editIndex]=obj;editIndex=-1;document.getElementById('addBtn').innerText='+ إضافة المنتج';alert('تم التعديل ✅ هلا كبس حفظ ونشر')}else{all.push(obj);alert('تمت الإضافة ✅ هلا كبس حفظ ونشر')}show();document.getElementById('name').value='';document.getElementById('nameEn').value='';document.getElementById('price').value='';document.getElementById('img').value='';uploadedImg='';document.getElementById('preview').style.display='none'}
-function del(i){if(confirm('متأكد تحذف؟')){all.splice(i,1);show()}}
+function readFile(el){let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{uploadedImg=e.target.result;preview.src=uploadedImg;preview.style.display='block';img.value=uploadedImg};r.readAsDataURL(f)}
+async function load(){token.value=localStorage.getItem('gh_token')||'';try{all=await(await fetch('products.json?t='+Date.now())).json()}catch(e){all=[]}show()}
+function show(){list.innerHTML=all.map((p,i)=>`<div class="card"><img src="${p.image||''}"><div style="flex:1"><b>${p.name}</b><br><small style="color:#777">${p.desc||'ما فيه وصف'}</small><br>${p.price} د.إ - ${p.category}</div><button class="edit" onclick="editP(${i})">✏️ تعديل</button><button class="del" onclick="del(${i})">حذف</button></div>`).join('')}
+function editP(i){let p=all[i];editIndex=i;name.value=p.name;nameEn.value=p.nameEn||'';desc.value=p.desc||'';descEn.value=p.descEn||'';price.value=p.price;cat.value=p.category;img.value=p.image||'';uploadedImg=p.image||'';if(p.image){preview.src=p.image;preview.style.display='block'}addBtn.innerText='💾 حفظ التعديل';window.scrollTo({top:0,behavior:'smooth'})}
+function addOrUpdate(){let n=name.value,p=price.value;if(!n||!p)return alert('حط الاسم والسعر');let obj={name:n,nameEn:nameEn.value||n,desc:desc.value,descEn:descEn.value||desc.value,price:Number(p),category:cat.value,image:img.value||uploadedImg};if(editIndex>=0){all[editIndex]=obj;editIndex=-1;addBtn.innerText='+ إضافة المنتج'}else{all.push(obj)}show();name.value='';nameEn.value='';desc.value='';descEn.value='';price.value='';img.value='';uploadedImg='';preview.style.display='none';alert('تم ✅ هلا كبس حفظ ونشر')}
+function del(i){if(confirm('متأكد؟')){all.splice(i,1);show()}}
 function clearAll(){if(confirm('متأكد تمسح الكل؟')){all=[];show()}}
-function copyAll(){navigator.clipboard.writeText(JSON.stringify(all,null,2)).then(()=>alert('تم النسخ ✅ روح على products.json، امسح كلشي، الصق، Commit'))}
-async function saveToGithub(){let token=document.getElementById('token').value.trim();if(!token){alert('ما فيه توكن! كبس زر نسخ، وحطو بـ products.json يدوي');copyAll();return}localStorage.setItem('gh_token',token);document.getElementById('status').innerText='⏳ عم بحفظ...';try{let get=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/products.json`,{headers:{Authorization:'Bearer '+token}});let j=await get.json();sha=j.sha;let content=btoa(unescape(encodeURIComponent(JSON.stringify(all,null,2))));let res=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/products.json`,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({message:'Update products',content:content,sha:sha})});if(res.ok){document.getElementById('status').innerText='✅ تم النشر! استنى دقيقة وافتح موقع الزبون';alert('✅ تم النشر للموقع')}else{document.getElementById('status').innerText='❌ فشل، التوكن غلط';alert('التوكن غلط، جرب زر النسخ')}}catch(e){document.getElementById('status').innerText='❌ خطأ: '+e.message}}
+function copyAll(){navigator.clipboard.writeText(JSON.stringify(all,null,2)).then(()=>alert('تم النسخ ✅'))}
+async function saveToGithub(){let t=token.value.trim();if(!t)return alert('حط التوكن');localStorage.setItem('gh_token',t);status.innerText='⏳ عم بحفظ...';try{let g=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/products.json`,{headers:{Authorization:'Bearer '+t}});sha=(await g.json()).sha;let content=btoa(unescape(encodeURIComponent(JSON.stringify(all,null,2))));let res=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/products.json`,{method:'PUT',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({message:'Update products',content:content,sha:sha})});if(res.ok){status.innerText='✅ تم النشر!';alert('✅ تم النشر')}else{status.innerText='❌ فشل';alert('فشل، تأكد من التوكن')}}catch(e){status.innerText='❌ '+e.message}}
 load();
 </script>
 </body>
