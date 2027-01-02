@@ -1,38 +1,46 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin</title>
-<style>*{box-sizing:border-box;font-family:sans-serif}body{background:#eef1f3;padding:14px;color:#0a2a5e}input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}.add{background:#0a2a5e;color:#fff}.save{background:#25D366;color:#fff}.copy{background:#f59e0b;color:#fff}.clear{background:#ef4444;color:#fff}.card{background:#fff;padding:10px;border-radius:12px;margin-top:10px;display:flex;gap:10px;align-items:center}.card img{width:70px;height:70px;object-fit:cover;border-radius:10px}.del{background:#ef4444;color:#fff;padding:8px 10px;width:auto;font-size:12px}.edit{background:#0a2a5e;color:#fff;padding:8px 10px;width:auto;font-size:12px}.box{background:#fff;padding:12px;border-radius:12px;margin-bottom:10px}.videoBox{background:#eef4ff;border:2px solid #0a2a5e;padding:12px;border-radius:12px;margin-bottom:10px}</style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin - TechSouq</title>
+<style>*{box-sizing:border-box;font-family:sans-serif}body{background:#f2f4f7;padding:14px;color:#0a2a5e}input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:9px}button{padding:11px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}.primary{background:#0a2a5e;color:#fff;width:100%}.green{background:#25D366;color:#fff}.red{background:#ef4444;color:#fff}.card{background:#fff;border-radius:14px;padding:12px;margin:10px 0}.card img{width:100%;height:150px;object-fit:cover;border-radius:10px}.row{display:flex;gap:8px}.row button{flex:1}</style>
 </head>
 <body>
-<h2>🛠️ الادمن</h2>
-<input id="f_token" placeholder="GitHub Token" type="password">
-<div class="videoBox"><h3>🎥 1 - فيديو فوق - من الادمن - رابط</h3><p style="font-size:12px">حط رابط فيديو .mp4 هون، وكبس حفظ، بيطلع فوق عند الزبون.</p>
-<input id="f_heroVideoLink" placeholder="الصق رابط الفيديو هون - مثال: https://....mp4">
-<button class="save" onclick="saveHero()">💾 حفظ الفيديو فوق</button>
-<p id="heroStatus" style="font-size:12px"></p>
-</div>
-<div class="box"><h3>🖼️ 2 - صور فوق</h3>
-<input id="f_heroImg1" placeholder="رابط صورة 1 فوق">
-<input id="f_heroImg2" placeholder="رابط صورة 2 فوق">
-<input id="f_heroImg3" placeholder="رابط صورة 3 فوق">
-<button class="save" onclick="saveHero()">💾 حفظ الصور فوق</button>
-</div>
-<div class="box"><h3>📦 3 - إضافة منتج</h3>
-<input id="f_name" placeholder="اسم المنتج بالعربي"><input id="f_nameEn" placeholder="Product name English"><input id="f_brand" placeholder="الماركة"><textarea id="f_desc" rows="2" placeholder="وصف المنتج"></textarea><textarea id="f_descEn" rows="2" placeholder="Description English"></textarea><input id="f_price" type="number" placeholder="السعر بالدرهم"><select id="f_cat"><option>لابتوبات</option><option>فساتين</option><option>احذية</option><option>اكسسوارات</option></select><label>📸 صورة المنتج:</label><input type="file" accept="image/*" onchange="readFile(this)"><img id="preview" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;display:none"><input id="f_img" placeholder="أو رابط صورة"><button class="add" id="addBtn" onclick="addOrUpdate()">+ إضافة المنتج</button><button class="save" onclick="saveToGithub()">💾 حفظ ونشر المنتجات</button>
-</div>
-<div id="list"></div><div id="status" style="margin-top:10px;font-weight:bold"></div>
+<h2>🛠️ ادمن TechSouq</h2>
+<p>رابط الزبون: https://wekm1979-ai.github.io/techsouq/</p>
+<input id="token" placeholder="GitHub Token - حطو مرة وحدة هون" type="password">
+<button class="primary" onclick="saveToken()">حفظ التوكن</button>
+<hr>
+<h3>🎥 فيديو فوق - راس الصفحة</h3>
+<input id="heroVideo" placeholder="رابط فيديو فوق">
+<button class="green" onclick="saveHero()" style="width:100%">💾 حفظ الفيديو فوق</button>
+<hr>
+<h3>➕ أضف / عدّل منتج</h3>
+<input id="pName" placeholder="اسم المنتج بالعربي">
+<input id="pNameEn" placeholder="اسم المنتج بالانجليزي">
+<input id="pBrand" placeholder="الماركة - مثال Apple / ASUS / HP - اكتب أي ماركة">
+<input id="pCat" placeholder="التصنيف - اكتب أي شي: ايفون، لابتوبات، موبايلات، ساعات... لا محدود">
+<input id="pPrice" placeholder="السعر" type="number">
+<input id="pImg" placeholder="رابط صورة المنتج">
+<input id="pVideo" placeholder="🎥 رابط فيديو المنتج - اختياري">
+<textarea id="pDesc" placeholder="وصف بالعربي"></textarea>
+<textarea id="pDescEn" placeholder="وصف بالانجليزي"></textarea>
+<button class="primary" onclick="saveProduct()">💾 حفظ المنتج</button>
+<button onclick="clearForm()" style="width:100%;margin-top:6px;background:#eee">مسح النموذج</button>
+<hr>
+<h3>📦 المنتجات</h3>
+<div id="list">⏳ عم حمّل...</div>
 <script>
-const OWNER='wekm1979-ai',REPO='techsouq';
-let all=[],uploadedImg='',sha='',editIndex=-1;
-function el(id){return document.getElementById(id)}
-async function saveHero(){let t=el('f_token').value.trim();if(!t)return alert('حط التوكن فوق');localStorage.setItem('gh_token',t);el('heroStatus').innerText='⏳ عم بحفظ...';let data={video:el('f_heroVideoLink').value.trim(),images:[el('f_heroImg1').value.trim(),el('f_heroImg2').value.trim(),el('f_heroImg3').value.trim()].filter(Boolean)};if(!data.video&&!data.images.length)return alert('حط رابط فيديو أو صورة');try{let g=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/hero.json`,{headers:{Authorization:'Bearer '+t}});let gj=await g.json();let sh=gj.sha;let body={message:'Update hero',content:btoa(unescape(encodeURIComponent(JSON.stringify(data))))};if(sh)body.sha=sh;let res=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/hero.json`,{method:'PUT',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});if(res.ok){el('heroStatus').innerText='✅ تم حفظ الفيديو، افتح الموقع بعد دقيقة';alert('✅ تم حفظ الفيديو من الادمن')}else{let txt=await res.text();el('heroStatus').innerText='❌ فشل: '+txt.slice(0,200);alert('فشل، تأكد من التوكن والرابط')}}catch(e){el('heroStatus').innerText='❌ '+e.message;alert(e.message)}}
-function readFile(e){let f=e.files[0];if(!f)return;let r=new FileReader();r.onload=x=>{uploadedImg=x.target.result;el('preview').src=uploadedImg;el('preview').style.display='block';el('f_img').value=uploadedImg};r.readAsDataURL(f)}
-async function load(){el('f_token').value=localStorage.getItem('gh_token')||'';try{all=await(await fetch('products.json?t='+Date.now())).json()}catch(e){all=[]}try{let h=await(await fetch('hero.json?t='+Date.now())).json();el('f_heroVideoLink').value=h.video||'';if(h.images){el('f_heroImg1').value=h.images[0]||'';el('f_heroImg2').value=h.images[1]||'';el('f_heroImg3').value=h.images[2]||''}}catch(e){}show()}
-function show(){el('list').innerHTML=all.map((p,i)=>`<div class="card"><img src="${p.image||''}"><div style="flex:1"><b>${p.name}</b> - ${p.brand||''}<br>${p.price} د.إ</div><button class="edit" onclick="editP(${i})">✏️ تعديل</button><button class="del" onclick="del(${i})">حذف</button></div>`).join('')}
-function editP(i){let p=all[i];editIndex=i;el('f_name').value=p.name;el('f_nameEn').value=p.nameEn||'';el('f_brand').value=p.brand||'';el('f_desc').value=p.desc||'';el('f_descEn').value=p.descEn||'';el('f_price').value=p.price;el('f_cat').value=p.category;el('f_img').value=p.image||'';uploadedImg=p.image||'';if(p.image){el('preview').src=p.image;el('preview').style.display='block'}el('addBtn').innerText='💾 حفظ التعديل';window.scrollTo({top:0,behavior:'smooth'})}
-function addOrUpdate(){let n=el('f_name').value.trim(),pr=el('f_price').value;if(!n||!pr){alert('حط الاسم والسعر');return}let obj={name:n,nameEn:el('f_nameEn').value||n,brand:el('f_brand').value||'عام',desc:el('f_desc').value,descEn:el('f_descEn').value||el('f_desc').value,price:Number(pr),category:el('f_cat').value,image:el('f_img').value||uploadedImg};if(editIndex>=0){all[editIndex]=obj;editIndex=-1;el('addBtn').innerText='+ إضافة المنتج'}else{all.push(obj)}show();el('f_name').value='';el('f_nameEn').value='';el('f_brand').value='';el('f_desc').value='';el('f_descEn').value='';el('f_price').value='';el('f_img').value='';uploadedImg='';el('preview').style.display='none';alert('تم ✅ هلا كبس حفظ ونشر')}
-function del(i){if(confirm('متأكد؟')){all.splice(i,1);show()}}
-async function saveToGithub(){let t=el('f_token').value.trim();if(!t)return alert('حط التوكن');localStorage.setItem('gh_token',t);try{let g=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/products.json`,{headers:{Authorization:'Bearer '+t}});sha=(await g.json()).sha;let content=btoa(unescape(encodeURIComponent(JSON.stringify(all,null,2))));let res=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/products.json`,{method:'PUT',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({message:'Update products',content:content,sha:sha})});if(res.ok)alert('✅ تم النشر');else alert('فشل')}catch(e){alert(e.message)}}
+let all=[],editIdx=-1;
+let OWNER='wekm1979-ai',REPO='techsouq';
+function saveToken(){localStorage.setItem('gh_token',document.getElementById('token').value.trim());alert('تم حفظ التوكن ✅');load()}
+async function ghGet(path){let t=localStorage.getItem('gh_token');let r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+path,{headers:{Authorization:'token '+t}});let j=await r.json();return j}
+async function ghPut(path,content,msg,sha){let t=localStorage.getItem('gh_token');await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+path,{method:'PUT',headers:{Authorization:'token '+t,'Content-Type':'application/json'},body:JSON.stringify({message:msg,content:btoa(unescape(encodeURIComponent(content))),sha:sha})})}
+async function load(){let tk=localStorage.getItem('gh_token');if(tk)document.getElementById('token').value=tk;try{let f=await ghGet('products.json');let txt=decodeURIComponent(escape(atob(f.content)));all=JSON.parse(txt);window._sha=f.sha}catch(e){all=[]}try{let h=await ghGet('hero.json');let txt2=decodeURIComponent(escape(atob(h.content)));let hj=JSON.parse(txt2);if(hj.video)document.getElementById('heroVideo').value=hj.video;window._heroSha=h.sha}catch(e){}render()}
+function render(){document.getElementById('list').innerHTML=all.length?all.map((p,i)=>'<div class="card"><img src="'+(p.image||'')+'"><b>'+p.name+'</b><br>'+(p.category||'')+' - '+p.price+' د.إ '+(p.video?'🎥 فيه فيديو':'')+'<div class="row" style="margin-top:8px"><button class="green" onclick="editP('+i+')">✏️ تعديل</button><button class="red" onclick="delP('+i+')">🗑️ حذف</button></div></div>').join(''):'لا يوجد منتجات'}
+function editP(i){let p=all[i];editIdx=i;document.getElementById('pName').value=p.name||'';document.getElementById('pNameEn').value=p.nameEn||'';document.getElementById('pBrand').value=p.brand||'';document.getElementById('pCat').value=p.category||'';document.getElementById('pPrice').value=p.price||'';document.getElementById('pImg').value=p.image||'';document.getElementById('pVideo').value=p.video||'';document.getElementById('pDesc').value=p.desc||'';document.getElementById('pDescEn').value=p.descEn||'';window.scrollTo({top:0});alert('هلا عدّل واضغط حفظ المنتج')}
+function clearForm(){editIdx=-1;['pName','pNameEn','pBrand','pCat','pPrice','pImg','pVideo','pDesc','pDescEn'].forEach(id=>document.getElementById(id).value='')}
+async function saveProduct(){let p={name:document.getElementById('pName').value.trim(),nameEn:document.getElementById('pNameEn').value.trim(),brand:document.getElementById('pBrand').value.trim(),category:document.getElementById('pCat').value.trim()||'الكل',price:Number(document.getElementById('pPrice').value),image:document.getElementById('pImg').value.trim(),video:document.getElementById('pVideo').value.trim(),desc:document.getElementById('pDesc').value.trim(),descEn:document.getElementById('pDescEn').value.trim()};if(!p.name||!p.price)return alert('حط الاسم والسعر');if(editIdx>=0)all[editIdx]=p;else all.push(p);await ghPut('products.json',JSON.stringify(all,null,2),'update products',window._sha);alert('تم النشر ✅');clearForm();load()}
+async function delP(i){if(!confirm('متأكد بدك تحذف؟'))return;all.splice(i,1);await ghPut('products.json',JSON.stringify(all,null,2),'delete product',window._sha);load()}
+async function saveHero(){let v=document.getElementById('heroVideo').value.trim();await ghPut('hero.json',JSON.stringify({video:v},null,2),'update hero',window._heroSha);alert('تم حفظ الفيديو فوق ✅')}
 load();
 </script>
 </body>
